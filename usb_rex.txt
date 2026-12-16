@@ -1,0 +1,41 @@
+
+Folder structure: C:\Users\Admin\Documents\ODrive-fw-v0.5.1\Odrive_development\Firmware
+
+1) " 
+ float vbus1, vshunt1, current1, power1;
+ float vbus2, vshunt2, current2, power2;
+float vbus3, vshunt3, current3, power3; 
+float vbus4, vshunt4, current4, power4;
+ float vbus5, vshunt5, current5, power5;
+
+bool INA219_status1;
+bool INA219_status2;"
+ if i enter the variable name n usb return the value as " variable name= value"
+
+2) "
+ void all_off() { switch_1_off; switch_2_off; switch_3_off; switch_4_off; relay_1_off; relay_2_off; relay_3_off; }
+ void all_on() { switch_1_on; switch_2_on; switch_3_on; switch_4_on; relay_1_on; relay_2_on; relay_3_on; }
+ void switch_on()  { switch_1_on; switch_2_on; switch_3_on; switch_4_on; }
+ void switch_off()  { switch_1_off; switch_2_off; switch_3_off; switch_4_off; }"
+ When i enter the function name perform the function and return as " fuction name = ok or not a function"
+
+ 3) "define  switch_1_on  HAL_GPIO_WritePin(GPIOA, CSW1_Pin , ON) // PA5
+	# define  switch_1_off HAL_GPIO_WritePin(GPIOA, CSW1_Pin, OFF)
+	# define  switch_2_on   HAL_GPIO_WritePin(GPIOB, CSW2_Pin, ON) // PB13
+	# define  switch_2_off HAL_GPIO_WritePin(GPIOB, CSW2_Pin, OFF) 
+	# define  switch_3_on   HAL_GPIO_WritePin(GPIOB, DSW3_Pin, ON) // PB14
+	# define  switch_3_off HAL_GPIO_WritePin(GPIOB, DSW3_Pin, OFF)   
+  # define  switch_4_on  HAL_GPIO_WritePin(GPIOB, DSW4_Pin, ON) // PB15
+	# define  switch_4_off HAL_GPIO_WritePin(GPIOB, DSW4_Pin, OFF)
+
+  // Relay controls
+  # define  relay_1_on   HAL_GPIO_WritePin(GPIOB, Relay_1_Pin, ON) // PB0
+	# define  relay_1_off HAL_GPIO_WritePin(GPIOB, Relay_1_Pin, OFF) 
+	# define  relay_2_on   HAL_GPIO_WritePin(GPIOA, Relay_2_Pin, ON) // PA7
+	# define  relay_2_off HAL_GPIO_WritePin(GPIOA, Relay_2_Pin, OFF ) 
+	# define  relay_3_on   HAL_GPIO_WritePin(GPIOA, Relay_3_Pin, ON) // PA6
+	# define  relay_3_off HAL_GPIO_WritePin(GPIOA, Relay_3_Pin, OFF ) 
+" if i enter the def function perform the same action
+
+4) add satus varaible (check the speciifc bit not a function) for all the switch and relay define function. If it is ON return "ON" if it is OFF return OFF". make the variable as " variablenmae_status" eg "switch_1_on_status"
+
