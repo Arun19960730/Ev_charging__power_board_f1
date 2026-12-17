@@ -40,9 +40,9 @@
   # define ON GPIO_PIN_RESET
   # define OFF GPIO_PIN_SET
 
-  // Defining the INA219 sensor address
-  # define charging_address 1
-  # define discharging_address 2
+  // Defining the INA219 7-bit I2C sensor addresses
+  #define charging_address    0x40 // 64
+  #define discharging_address 0x44 // 68
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -168,6 +168,7 @@ int main(void)
   update_gpio_status_vars();
 
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_15, GPIO_PIN_SET);
+  all_off();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -177,9 +178,34 @@ int main(void)
     // Process USB CDC communication, ASCII commands, heartbeat timing, and sensors
     communication_update();
     update_gpio_status_vars();
-    INA219_status1 = ina_read_sensor(charging_address, &vbus1 , &vshunt1, &current1, &power1);
-    INA219_status2 = ina_read_sensor(discharging_address, &vbus2 , &vshunt2, &current2, &power2);
+    INA219_status1 = ina_read_by_address(charging_address, &vbus1, &vshunt1, &current1, &power1);
+    INA219_status2 = ina_read_by_address(discharging_address, &vbus2, &vshunt2, &current2, &power2);
+   // all_off();
+   switch_1_on;
+    HAL_Delay(1000);
     
+   switch_2_on;
+    HAL_Delay(1000);
+    
+   switch_3_on;
+    HAL_Delay(1000);
+    
+   switch_4_on;
+    HAL_Delay(1000);
+    
+   switch_1_off;
+    HAL_Delay(1000);
+    
+   switch_2_off;
+    HAL_Delay(1000);
+    
+   switch_3_off;
+    HAL_Delay(1000);
+    
+   switch_4_off;
+    HAL_Delay(1000);
+    //all_on();
+    HAL_Delay(1000);
     addition= add(12,15);
     /* USER CODE END WHILE */
 

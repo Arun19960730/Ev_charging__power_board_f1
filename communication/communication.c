@@ -215,7 +215,30 @@ void ina_init_all(void) {
     }
 }
 
+bool ina_read_by_address(uint8_t addr_7bit, float *bus_v, float *shunt_mv, float *current_ma, float *power_mw) {
+    if (addr_7bit < 0x40 || addr_7bit > 0x4F) return false;
+
+    for (uint8_t i = 0; i < INA_SENSOR_COUNT; i++) {
+        if (ina_addrs[i] == addr_7bit) {
+            return ina_read_sensor(i, bus_v, shunt_mv, current_ma, power_mw);
+        }
+    }
+
+    // Assign to a free slot if not already in ina_addrs
+    for (uint8_t i = 0; i < INA_SENSOR_COUNT; i++) {
+        if (!ina_detected[i]) {
+            ina_addrs[i] = addr_7bit;
+            return ina_read_sensor(i, bus_v, shunt_mv, current_ma, power_mw);
+        }
+    }
+
+    return false;
+}
+
 bool ina_read_sensor(uint8_t idx, float *bus_v, float *shunt_mv, float *current_ma, float *power_mw) {
+    if (idx >= 0x40 && idx <= 0x4F) {
+        return ina_read_by_address(idx, bus_v, shunt_mv, current_ma, power_mw);
+    }
     if (idx >= INA_SENSOR_COUNT) return false;
 
     // Check device readiness

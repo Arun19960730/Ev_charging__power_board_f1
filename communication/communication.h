@@ -47,6 +47,7 @@ uint8_t relay_get(uint8_t index);
 // INA219 4-channel sensor functions
 void ina_init_all(void);
 bool ina_read_sensor(uint8_t idx, float *bus_v, float *shunt_mv, float *current_ma, float *power_mw);
+bool ina_read_by_address(uint8_t addr_7bit, float *bus_v, float *shunt_mv, float *current_ma, float *power_mw);
 
 // Heartbeat timing functions
 void set_heartbeat_timing(uint32_t timing_ms);
