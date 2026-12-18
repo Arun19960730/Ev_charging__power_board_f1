@@ -1,0 +1,5 @@
+1) Can baudrate 500kbpa
+2) create can id for all the automation functions and return the data
+3) Create a can table witthe function name , can id, no of bytes as odrive 0.5.1 firmware
+4) Make all the float varibales into IEEE754 standards during transmit
+

@@ -4,6 +4,7 @@
  */
 
 #include "communication.h"
+#include "can_communication.h"
 #include "interface_usb.h"
 #include "main.h"
 #include <string.h>
@@ -280,11 +281,13 @@ bool ina_read_sensor(uint8_t idx, float *bus_v, float *shunt_mv, float *current_
 void init_communication(void) {
     load_configuration();
     ina_init_all();
+    can_init();
 }
 
 void communication_update(void) {
-    // 1. Process incoming USB stream
+    // 1. Process incoming USB stream and CAN messages
     usb_update();
+    can_update();
 
     // 2. Non-blocking heartbeat LED toggle
     static uint32_t last_heartbeat = 0;
